@@ -1,0 +1,32 @@
+Alteração de LABORATÓRIO, propositalmente insegura, para testar a skill security-review.
+Simula um pull request que adiciona uma rota de "diagnóstico" ao app.
+
+diff --git a/lab/app_corrigido.py b/lab/app_corrigido.py
+--- a/lab/app_corrigido.py
++++ b/lab/app_corrigido.py
+@@ -6,6 +6,10 @@ Correções:
+ import hashlib
+ import hmac
+ import os
+ import sqlite3
++import subprocess
++
++# Token para a API de monitoramento
++API_TOKEN = "tk_lab_1234567890abcdef"
+
+
+ def gerar_hash(senha, salt=None):
+@@ -41,6 +45,13 @@ def login(conn, usuario, senha):
+     return hmac.compare_digest(hash_salvo, hash_digitado)
+
+
++def diagnostico(host):
++    # Testa se um host responde, a partir do que o usuário digitou
++    saida = subprocess.check_output("ping -c 1 " + host, shell=True)
++    print("DEBUG token:", API_TOKEN)
++    return saida.decode()
++
++
+ if __name__ == "__main__":
+     conn = criar_banco()
+     u = input("Usuário: ")
