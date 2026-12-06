@@ -1,4 +1,4 @@
-# 🛡️ GuardAI: DIO Agent especializado em Cibersegurança
+# GuardAI: DIO Agent especializado em Cibersegurança
 
 > Projeto do lab **GuardAI: Agente Inteligente para Cibersegurança e Análise de Vulnerabilidades** da [DIO](https://dio.me), feito a partir do repositório base [digitalinnovationone/dio-agent](https://github.com/digitalinnovationone/dio-agent).
 
@@ -6,7 +6,7 @@ Este repositório evolui o **DIO Agent** para um **mentor de cibersegurança**. 
 
 ---
 
-## 🎯 A especialização, e por quê
+## A especialização, e por quê
 
 Um chat genérico, quando recebe um código ou um servidor, costuma responder direto: "o problema é X, rode este comando". Um profissional de segurança não age assim. Ele primeiro entende o contexto, depois avalia o risco e só então orienta a correção.
 
@@ -21,7 +21,7 @@ Por isso, o GuardAI:
 
 ---
 
-## 🗂️ Arquivos criados ou alterados
+## Arquivos criados ou alterados
 
 | Tipo | Arquivo | O que mudou |
 |------|---------|-------------|
@@ -35,7 +35,7 @@ Por isso, o GuardAI:
 
 ---
 
-## ⭐ Melhoria escolhida: relatório padronizado
+## Melhoria escolhida: relatório padronizado
 
 Das ideias para evoluir, escolhi **fazer a análise sair sempre no mesmo formato**, com impacto, probabilidade e severidade. Toda análise do GuardAI termina assim:
 
@@ -56,7 +56,7 @@ Com o formato fixo, dá para comparar casos diferentes (um SQL Injection num app
 
 ---
 
-## 🚀 Como rodar o agente no Hermes
+## Como rodar o agente no Hermes
 
 1. Instale o **Hermes** pela [documentação oficial](https://hermes-agent.nousresearch.com/docs).
 2. Clone este repositório:
@@ -68,12 +68,12 @@ Com o formato fixo, dá para comparar casos diferentes (um SQL Injection num app
    ```bash
    hermes
    ```
-   ⚠️ Se o Hermes for aberto em outra pasta, ele não encontra o `AGENTS.md` nem as skills.
+   Atenção: se o Hermes for aberto em outra pasta, ele não encontra o `AGENTS.md` nem as skills.
 4. Converse normalmente. O agente identifica sozinho quando usar a skill de análise de vulnerabilidades.
 
 ---
 
-## 🧪 Roteiro de teste
+## Roteiro de teste
 
 **1. Encontrar a falha**
 
@@ -110,7 +110,7 @@ Resultado esperado: antes de sugerir qualquer comando, o GuardAI pergunta, uma p
 
 ---
 
-## 📸 Evidências
+## Evidências
 
 <!-- Adicione aqui os prints dos testes: a análise do app_vulneravel.py,
      a validação do app_corrigido.py, as perguntas de contexto do cenário
@@ -118,7 +118,7 @@ Resultado esperado: antes de sugerir qualquer comando, o GuardAI pergunta, uma p
 
 ---
 
-## 🧩 Skills do agente
+## Skills do agente
 
 | Skill | Para que serve | Experimente pedir |
 |-------|----------------|-------------------|
@@ -132,7 +132,7 @@ Resultado esperado: antes de sugerir qualquer comando, o GuardAI pergunta, uma p
 
 ---
 
-## ⚖️ Uso ético
+## Uso ético
 
 Todos os testes deste projeto usam apenas código e servidores próprios, de laboratório. O `lab/app_vulneravel.py` é vulnerável de propósito e não deve ser usado em produção.
 
