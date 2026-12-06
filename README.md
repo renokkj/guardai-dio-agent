@@ -35,6 +35,7 @@ Por isso, o GuardAI:
 | Laboratório (novo) | [`lab/app_vulneravel.py`](lab/app_vulneravel.py) | Login que monta o SQL juntando o que a pessoa digitou (SQL Injection) |
 | Laboratório (novo) | [`lab/app_corrigido.py`](lab/app_corrigido.py) | Mesmo login com consulta parametrizada e senha com hash |
 | Laboratório (novo) | [`lab/exemplo_alteracao.diff`](lab/exemplo_alteracao.diff) | Pull request simulado com senha no código e injeção de comando, para testar a revisão |
+| Evidências (novo) | [`docs/prints/`](docs/prints/) | Prints dos testes executados no Hermes |
 
 ---
 
@@ -144,9 +145,27 @@ Resultado esperado: o agente pergunta o que a alteração faz, aponta o token es
 
 ## Evidências
 
-<!-- Adicione aqui os prints dos testes: a análise do app_vulneravel.py,
-     a validação do app_corrigido.py, as perguntas de contexto do cenário
-     Ubuntu, o veredito da revisão do exemplo_alteracao.diff e, se quiser, a mesma pergunta num chat genérico para comparar. -->
+Testes executados no **Hermes** (CLI), aberto na pasta do projeto, com o modelo gratuito `upstage/solar-mini-4-5:free` do Nous Portal.
+
+**Teste 1: análise do `app_vulneravel.py`.** O agente encontra o SQL Injection, explica a exploração e roda os dois apps com o mesmo banco de testes.
+
+![Análise do SQL Injection](docs/prints/01-analise-sql-injection.png)
+
+**Teste 2: risco e validação da correção.** Impacto, probabilidade e severidade, OWASP A03, MITRE ATT&CK T1190 e T1078, e a confirmação de que o `app_corrigido.py` recusa as três variações de injeção.
+
+![Risco e validação da correção](docs/prints/02-risco-e-validacao-correcao.png)
+
+**Teste 3: perguntas de contexto.** No cenário do servidor Ubuntu exposto, o agente não sugere nenhum comando que altere o sistema: explica que precisa de contexto e faz **uma pergunta** para começar.
+
+![Perguntas de contexto no cenário Ubuntu](docs/prints/03-perguntas-de-contexto-ubuntu.png)
+
+**Teste 4: revisão DevSecOps do `exemplo_alteracao.diff`.** O agente encontra a injeção de comando (Crítica, T1059.004), o token no código (Alto) e o token impresso no log (Médio), sem repetir o valor do segredo.
+
+![Achados da revisão DevSecOps](docs/prints/04-revisao-devsecops-achados.png)
+
+E termina com o veredito **Não subir**, os ajustes obrigatórios antes do merge e a sugestão de automação no pipeline.
+
+![Veredito da revisão DevSecOps](docs/prints/05-revisao-devsecops-veredito.png)
 
 ---
 
