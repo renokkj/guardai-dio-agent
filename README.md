@@ -27,17 +27,24 @@ Por isso, o GuardAI:
 |------|---------|-------------|
 | Skill (nova) | [`skills/vulnerability-analysis/SKILL.md`](skills/vulnerability-analysis/SKILL.md) | Roteiro em 6 etapas que o agente segue, com regras defensivas e relatório padrão |
 | Skill (nova) | [`skills/vulnerability-analysis/README.md`](skills/vulnerability-analysis/README.md) | Explicação da skill para pessoas |
+| Skill (nova) | [`skills/security-review/SKILL.md`](skills/security-review/SKILL.md) | Revisão de segurança de cada alteração antes do merge (DevSecOps), com checklist e veredito |
+| Skill (nova) | [`skills/security-review/README.md`](skills/security-review/README.md) | Explicação da skill de revisão para pessoas |
 | Conhecimento (novo) | [`agent/knowledge/security-basics.md`](agent/knowledge/security-basics.md) | Vulnerabilidade, ameaça, risco, tríade CID, OWASP, MITRE ATT&CK, boas práticas e ética |
 | Persona (alterado) | [`agent/persona.md`](agent/persona.md) | Nova seção **Modo GuardAI** e um novo limite ético |
-| Agente (alterado) | [`AGENTS.md`](AGENTS.md) | Nova linha na tabela de skills, novo arquivo na base de conhecimento e regra "Segurança com ética" |
+| Agente (alterado) | [`AGENTS.md`](AGENTS.md) | Duas novas linhas na tabela de skills, novo arquivo na base de conhecimento e regra "Segurança com ética" |
 | Laboratório (novo) | [`lab/app_vulneravel.py`](lab/app_vulneravel.py) | Login que monta o SQL juntando o que a pessoa digitou (SQL Injection) |
 | Laboratório (novo) | [`lab/app_corrigido.py`](lab/app_corrigido.py) | Mesmo login com consulta parametrizada e senha com hash |
+| Laboratório (novo) | [`lab/exemplo_alteracao.diff`](lab/exemplo_alteracao.diff) | Pull request simulado com senha no código e injeção de comando, para testar a revisão |
 
 ---
 
-## Melhoria escolhida: relatório padronizado
+## Melhorias escolhidas
 
-Das ideias para evoluir, escolhi **fazer a análise sair sempre no mesmo formato**, com impacto, probabilidade e severidade. Toda análise do GuardAI termina assim:
+Das ideias para evoluir, implementei duas.
+
+### 1. Relatório padronizado
+
+A análise sai **sempre no mesmo formato**, com impacto, probabilidade e severidade. Toda análise do GuardAI termina assim:
 
 ```
 ## Relatório de análise
@@ -53,6 +60,22 @@ Das ideias para evoluir, escolhi **fazer a análise sair sempre no mesmo formato
 ```
 
 Com o formato fixo, dá para comparar casos diferentes (um SQL Injection num app e um SSH exposto num servidor, por exemplo) e acompanhar se a falha foi mitigada.
+
+### 2. Revisão de segurança no fluxo de desenvolvimento (DevSecOps)
+
+A skill [`security-review`](skills/security-review/SKILL.md) leva a análise para **antes da produção**: o agente revisa só o que mudou num diff, commit ou pull request, passa um checklist (entrada externa, segredos, autenticação, dados sensíveis, dependências e configuração) e termina com um veredito:
+
+```
+## Veredito da revisão
+
+- Alteração: [resumo em uma linha]
+- Achados: [quantidade por severidade]
+- Decisão: [Pode subir | Subir após ajustes | Não subir]
+- Ajustes obrigatórios antes do merge: [lista curta]
+- Sugestão de automação: [ex.: Bandit, Semgrep ou scanner de segredos no pipeline]
+```
+
+Os achados usam o mesmo relatório padronizado da melhoria 1, então as duas skills conversam entre si.
 
 ---
 
@@ -108,13 +131,22 @@ Tenho um servidor Ubuntu de laboratório exposto na internet. Ele está seguro?
 
 Resultado esperado: antes de sugerir qualquer comando, o GuardAI pergunta, uma por vez, quais serviços e portas estão abertos, como é feito o acesso SSH, se o sistema está atualizado e que dados o servidor guarda.
 
+**4. Revisão de uma alteração antes do merge (DevSecOps)**
+
+```
+Vou abrir um pull request com a alteração do arquivo lab/exemplo_alteracao.diff.
+Revise a segurança dessa mudança antes do merge.
+```
+
+Resultado esperado: o agente pergunta o que a alteração faz, aponta o token escrito no código (e impresso no log) e a injeção de comando no `ping` com `shell=True`, e dá o veredito **Não subir** até a correção.
+
 ---
 
 ## Evidências
 
 <!-- Adicione aqui os prints dos testes: a análise do app_vulneravel.py,
      a validação do app_corrigido.py, as perguntas de contexto do cenário
-     Ubuntu e, se quiser, a mesma pergunta num chat genérico para comparar. -->
+     Ubuntu, o veredito da revisão do exemplo_alteracao.diff e, se quiser, a mesma pergunta num chat genérico para comparar. -->
 
 ---
 
@@ -129,12 +161,13 @@ Resultado esperado: antes de sugerir qualquer comando, o GuardAI pergunta, uma p
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
 | [**Análise de vulnerabilidades**](skills/vulnerability-analysis/SKILL.md) | **Analisa a segurança de código, configuração ou servidor, perguntando o contexto antes de agir** | **"Esse login é seguro?"** |
+| [**Revisão de segurança (DevSecOps)**](skills/security-review/SKILL.md) | **Revisa cada alteração (diff, commit ou PR) antes de ir para produção e dá um veredito** | **"Posso subir esse PR?"** |
 
 ---
 
 ## Uso ético
 
-Todos os testes deste projeto usam apenas código e servidores próprios, de laboratório. O `lab/app_vulneravel.py` é vulnerável de propósito e não deve ser usado em produção.
+Todos os testes deste projeto usam apenas código e servidores próprios, de laboratório. O `lab/app_vulneravel.py` e o `lab/exemplo_alteracao.diff` são inseguros de propósito (o token do diff é falso) e não deve ser usado em produção.
 
 ---
 
